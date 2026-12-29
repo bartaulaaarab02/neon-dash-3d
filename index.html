@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="description" content="Dash through a neon 3D city. Dodge, jump, slide, and chase your high score." />
+    <title>Neon Dash 3D</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+    </script>
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <div id="game" class="game" aria-label="Neon Dash 3D game">
+        <div class="topbar">
+          <a class="brand" href="#" aria-label="Neon Dash home"><span class="brand-mark">N</span> NEON<span class="brand-dash">/</span>DASH</a>
+          <div class="stats" aria-live="polite">
+            <div class="stat"><span class="stat-label">DISTANCE</span><strong id="score">0000</strong></div>
+            <div class="stat best-stat"><span class="stat-label">BEST</span><strong id="best">0000</strong></div>
+            <button id="sound-button" class="icon-button" type="button" aria-label="Toggle sound" title="Sound is off">♪<span class="sound-state">OFF</span></button>
+          </div>
+        </div>
+        <div id="canvas-wrap" class="canvas-wrap"></div>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="side-label side-left">NIGHT RUN <span>—</span> 01</div>
+        <div class="side-label side-right">CITY GRID <span>•</span> 2049</div>
+        <div id="toast" class="toast" aria-live="polite"></div>
+        <section id="overlay" class="overlay" aria-labelledby="overlay-title">
+          <div class="overlay-card">
+            <div class="eyebrow"><span class="pulse-dot"></span><span id="eyebrow-text">ENDLESS RUNNER · 3D</span></div>
+            <h1 id="overlay-title">Own the<br /><span>night.</span></h1>
+            <p id="overlay-copy">The city is yours. Switch lanes, leap the hurdles, and keep moving.</p>
+            <button id="start-button" class="primary-button" type="button"><span id="button-label">START RUN</span><span class="button-arrow">↗</span></button>
+            <div class="controls-hint"><span>← →</span> MOVE <i></i><span>SPACE</span> JUMP <i></i><span>↓</span> SLIDE</div>
+          </div>
+        </section>
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button type="button" data-action="left" aria-label="Move left">‹</button>
+          <div class="action-stack"><button type="button" data-action="jump" aria-label="Jump">JUMP</button><button type="button" data-action="slide" aria-label="Slide">SLIDE</button></div>
+          <button type="button" data-action="right" aria-label="Move right">›</button>
+        </div>
+        <div class="bottom-hud"><span><b class="hud-dot"></b> SYSTEM ONLINE</span><span>BEST DISTANCE <strong id="best-footer">0000</strong></span></div>
+      </div>
+    </main>
+  </body>
+</html>
